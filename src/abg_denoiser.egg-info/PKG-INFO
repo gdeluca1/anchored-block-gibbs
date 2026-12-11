@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: abg-denoiser
+Version: 0.1.0
+Summary: Anchored Block Gibbs denoiser for IQP quantum circuit samples
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: numpy>=1.22
+Dynamic: license-file
+
+# anchored-block-gibbs
