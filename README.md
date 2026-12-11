@@ -11,6 +11,6 @@ Given noisy hardware samples and the circuit's gate/parameter specification, thi
 Clone the repository and install the package locally:
 
 ```bash
-git clone [https://github.com/gdeluca1/anchored-block-gibbs.git](https://github.com/gdeluca1/anchored-block-gibbs.git)
+git clone https://github.com/gdeluca1/anchored-block-gibbs.git
 cd anchored-block-gibbs
 pip install -e .
