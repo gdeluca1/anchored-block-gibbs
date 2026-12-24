@@ -12,10 +12,17 @@ def exact_iqp_expectation(observable, gates, layer_thetas, phase_scale=2.0):
     # Collect (gate_qubits_tuple, total_theta_for_that_term) across all layers
     term_thetas = {}
     for params in layer_thetas:
-        for gen_list, th in zip(gates, params):
-            for gq in gen_list:
-                key = tuple(int(q) for q in gq)
-                term_thetas[key] = term_thetas.get(key, 0.0) + float(th)
+        for gen_list, th in zip(gates, params, strict=True):
+            if np.ndim(th) == 0:
+                # Original convention: one scalar angle shared by all gates in gen_list
+                for gq in gen_list:
+                    key = tuple(sorted(int(q) for q in gq))
+                    term_thetas[key] = term_thetas.get(key, 0.0) + float(th)
+            else:
+                # Per-gate angles: one angle per gate inside gen_list
+                for gq, g_th in zip(gen_list, th, strict=True):
+                    key = tuple(sorted(int(q) for q in gq))
+                    term_thetas[key] = term_thetas.get(key, 0.0) + float(g_th)
 
     active_terms = [
         (gq, th) for gq, th in term_thetas.items() if len(obs_set.intersection(gq)) % 2 == 1
