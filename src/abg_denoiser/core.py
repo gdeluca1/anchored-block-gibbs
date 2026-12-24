@@ -31,7 +31,7 @@ def build_blocks(qpu_spins, blocks_spec=None, multi_keys=(), alpha_val=0.0, eps=
         raise ValueError("qpu_spins must have at least 1 sample")
 
     # Normalizes multi_keys into tuples to support either list or tuples as inputs.
-    multi_keys = [tuple(int(q) for q in c) for c in multi_keys]
+    multi_keys = [tuple(sorted(int(q) for q in c)) for c in multi_keys]
 
     # If no block spec specified, use single-spin blocks
     if blocks_spec is None:
@@ -299,7 +299,7 @@ class AnchoredBlockGibbsDenoiser:
         n_out = n_output_samples or n_samples
 
         multi_keys = sorted({
-            tuple(int(q) for q in gq)
+            tuple(sorted(int(q) for q in gq))
             for gen_group in gates
             for gq in gen_group
             if len(gq) > 1
