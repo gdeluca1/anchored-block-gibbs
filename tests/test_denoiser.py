@@ -17,11 +17,7 @@ def _sample_exact_iqp(gates, layer_thetas, n_qubits, n_samples, seed=0):
 
 def test_end_to_end_denoising():
     n_qubits = 4
-    gates = [
-        [[0], [1], [2], [3]],
-        [[0, 1], [1, 2], [2, 3]],
-        [[0, 1, 2]],
-    ]
+    gates = [[[0]], [[1]], [[2]], [[3]], [[0, 1]], [[1, 2]], [[2, 3]], [[0, 1, 2]]]
     layer_thetas = [[0.2, -0.15, 0.3, -0.1, 0.25, -0.2, 0.18, 0.12]]
 
     # 1. Generate noiseless reference samples & add 30% depolarizing noise
