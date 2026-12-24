@@ -33,6 +33,7 @@ htmlcov/
 .ipynb_checkpoints/
 
 # IDEs & OS files
+.vs/
 .vscode/
 .idea/
 .DS_Store
